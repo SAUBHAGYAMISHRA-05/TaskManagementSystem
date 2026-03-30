@@ -1,0 +1,56 @@
+@model IEnumerable<TaskApi.Models.TaskItem>
+
+@{
+    ViewData["Title"] = "Server-Side Tasks";
+}
+
+<div class="card shadow-sm">
+    <div class="card-header bg-primary text-white">
+        <h5 class="mb-0">All Available Tasks</h5>
+    </div>
+    <div class="card-body">
+        
+        @if (!Model.Any())
+        {
+            <div class="alert alert-info">
+                No tasks available from API yet! Load up the API or Angular UI to insert some rows.
+            </div>
+        }
+        else
+        {
+            <table class="table table-hover table-striped">
+                <thead class="table-dark">
+                    <tr>
+                        <th>ID</th>
+                        <th>Title</th>
+                        <th>Description</th>
+                        <th>Completed?</th>
+                        <th>Date Created</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var task in Model)
+                    {
+                        <tr>
+                            <td>@task.Id</td>
+                            <td class="fw-bold @(task.IsCompleted ? "text-decoration-line-through text-muted" : "")">@task.Title</td>
+                            <td>@task.Description</td>
+                            <td>
+                                @if (task.IsCompleted)
+                                {
+                                    <span class="badge bg-success">Yes</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-secondary">No</span>
+                                }
+                            </td>
+                            <td>@task.CreatedDate.ToString("g")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+
+    </div>
+</div>
